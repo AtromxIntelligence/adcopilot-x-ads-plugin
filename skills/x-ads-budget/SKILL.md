@@ -17,7 +17,7 @@ here.
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads the X ad accounts you connect (read only: campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. It changes nothing in your X ad account.
+> Today this plugin reads and reviews the X ad accounts you connect (campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days) and makes the changes you approve there (pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation.
 
 ## Ask for the figures
 
@@ -68,8 +68,9 @@ sentence.
 A run-rate is a straight line. Real spend is rarely flat: it moves with the day of
 the week, with how long a campaign has run and with its end date. Say so beside the
 projection. X's own reporting is the referee for what was spent. The daily amount
-that lands on budget is the customer's to set in X's ads account, and this plugin
-cannot set it.
+that lands on budget is the customer's choice. With X connected, the `x-changes`
+skill can propose it as the campaign's daily budget and make it on their yes;
+otherwise they set it in X's ads account.
 
 ## Side by side with X
 
