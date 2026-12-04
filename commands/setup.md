@@ -4,13 +4,13 @@ description: Check both AdCopilot sign-ins, the one for Google Tag Manager and A
 
 Open your first answer with this, in these words, once:
 
-> Today this plugin reads the X ad accounts you connect (read only: campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. It changes nothing in your X ad account.
+> Today this plugin reads and reviews the X ad accounts you connect (campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days) and makes the changes you approve there (pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation.
 
 This plugin has two connectors, and each has its own sign-in: `adcopilot` for Google
 Tag Manager and Google Analytics, and `x`, the X Ads by AdCopilot connector, for your
 X ad accounts.
 
-Then call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.0"`,
+Then call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.1"`,
 before any other tool of the `adcopilot` connector, and `x_get_context` with the same
 `source`, before any other tool of the `x` connector. Send `source` exactly as
 written. In a scheduled run send `source: "claude-scheduled"` instead, read only,
@@ -34,7 +34,9 @@ Report, from what the servers return and nothing from memory:
   connection; the steps for each value are the `x-connect` skill's own. Give
   `connect_url` and `plan_line` exactly as the server sent them, and the
   `reconnect_reason` when it sends one. X is not in the Free plan, and the server's
-  `plan_line` says what this workspace's plan includes.
+  `plan_line` says what this workspace's plan includes. If the answer carries
+  `changes_line`, pass it on exactly as sent: the X change tools are not available
+  on this connection yet, and the reads still work.
 
 To sign in, by client. There are two sign-ins, one for `adcopilot` and one for `x`:
 

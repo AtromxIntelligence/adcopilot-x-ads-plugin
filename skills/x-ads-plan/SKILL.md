@@ -16,11 +16,11 @@ did, offer the `x-review` skill.
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads the X ad accounts you connect (read only: campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. It changes nothing in your X ad account.
+> Today this plugin reads and reviews the X ad accounts you connect (campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days) and makes the changes you approve there (pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.0"` first,
+Call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.1"` first,
 before any other tool, and read only what its saved `profile` says about the
 customer's business: what they sell, where, and to whom. Send `source` exactly as
 written. In a scheduled run (a Claude scheduled task or routine with nobody there
@@ -94,10 +94,13 @@ When you show a Google Analytics (GA4) figure for X traffic beside an X campaign
 
 This skill shows no Analytics figure itself. The `x-ads-traffic` skill reads Analytics and, when the customer has connected X, X's own figure beside it.
 
-## What this does not do
+## Building it in X
 
-It creates nothing in X: the X connector only reads, so the customer builds the
-campaign in X's ads account from this plan, and X's own
-screens are the referee for every setting. Say that plainly once the plan is given.
+This skill creates nothing in X. With X connected, the `x-changes` skill can, on
+the customer's yes, create the campaign, paused, with its name, funding source and
+daily budget, add an ad group by copying one the account already has, and promote a
+post that already exists. The audience, the keywords, the interests and the post
+text in this plan are the customer's to set in X's ads account, and X's own screens
+are the referee for every setting. Say that plainly once the plan is given.
 
 Every change is proposed first, with what it changes and how to undo it, and is applied only after the customer's explicit yes in this conversation. This skill makes no change anywhere, and deletes nothing.

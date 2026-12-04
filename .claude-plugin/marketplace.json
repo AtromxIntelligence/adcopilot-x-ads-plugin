@@ -1,6 +1,6 @@
 {
   "name": "adcopilot-x-ads-plugin",
-  "description": "AdCopilot for X Ads (Twitter Ads): reads and reviews the X ad accounts you connect (read only), checks your X Pixel in Google Tag Manager, reports X traffic and conversions in Google Analytics (GA4), and drafts campaign plans, post copy and budget pacing math. Made by Atromx Intelligence, not by X.",
+  "description": "AdCopilot for X Ads (Twitter Ads): reads and reviews the X ad accounts you connect and makes the changes you approve there, each proposed first (new campaigns and ad groups are created paused, for you to switch on in X Ads), checks your X Pixel in Google Tag Manager, reports X traffic and conversions in Google Analytics (GA4), and drafts campaign plans, post copy and budget pacing math. Made by Atromx Intelligence, not by X.",
   "owner": {
     "name": "Atromx Intelligence",
     "url": "https://adcopilot.cloud"
@@ -9,7 +9,7 @@
     {
       "name": "adcopilot-x-ads",
       "source": "./",
-      "description": "Reads your connected X ad accounts (read only) and audits them, checks your X Pixel in Google Tag Manager, reports X traffic and conversions in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does budget pacing math. It changes nothing in your X ad account.",
+      "description": "Reads your connected X ad accounts, audits them and makes the changes you approve there (pause or resume, budgets, bids, new campaigns and ad groups created paused, and promoting a post that already exists), checks your X Pixel in Google Tag Manager, reports X traffic and conversions in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does budget pacing math. Every change is proposed first and made only on your yes.",
       "category": "Marketing"
     }
   ]

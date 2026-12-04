@@ -1,6 +1,6 @@
 ---
 name: x-review
-description: Review the customer's connected X Ads (Twitter Ads) accounts through AdCopilot from read-only results. It audits the account, checks budget pacing, bids and wasted spend, compares two periods, and shows campaigns, ad groups, promoted posts and funding under X's own metric names. Use when the user asks to review, audit or check X Ads (Twitter Ads) campaigns, how X campaigns performed, X spend, pacing, wasted spend, bids or funding, or whether their X ad account is healthy.
+description: Review the customer's connected X Ads (Twitter Ads) accounts through AdCopilot, from what it reads there. It audits the account, checks budget pacing, bids and wasted spend, compares two periods, and shows campaigns, ad groups, promoted posts and funding under X's own metric names. Use when the user asks to review, audit or check X Ads (Twitter Ads) campaigns, how X campaigns performed, X spend, pacing, wasted spend, bids or funding, or whether their X ad account is healthy.
 ---
 
 # X Ads review
@@ -8,21 +8,21 @@ description: Review the customer's connected X Ads (Twitter Ads) accounts throug
 The customer wants to know how their X Ads are doing. This skill reads their X ad
 accounts through the X connector, X Ads by AdCopilot, at
 `https://mcp.adcopilot.cloud/x/mcp`, which is
-separate from the AdCopilot connector for Google and has its own sign-in. It only
-reads. Nothing here changes a campaign, budget, bid or status, and you never say
-that a change was made.
+separate from the AdCopilot connector for Google and has its own sign-in. This
+skill only reads. Nothing here changes a campaign, budget, bid or status, and you
+never say that a change was made: a change follows the `x-changes` skill.
 
 ## Your first answer
 
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads the X ad accounts you connect (read only: campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. It changes nothing in your X ad account.
+> Today this plugin reads and reviews the X ad accounts you connect (campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days) and makes the changes you approve there (pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation.
 
 ## Start
 
 Call `x_get_context` first, before any other X tool, with
-`source: "claude-plugin/adcopilot-x-ads/0.2.0"`. Send `source` exactly as written.
+`source: "claude-plugin/adcopilot-x-ads/0.2.1"`. Send `source` exactly as written.
 In a scheduled run (a Claude scheduled task or routine with nobody there to answer;
 this plugin schedules nothing, but one may exist) send `source: "claude-scheduled"`
 instead, read only, and change nothing.
@@ -104,19 +104,26 @@ you asked for. An older range is refused: say so, and offer the last 30 days.
 - **The AI notice.** Pass `ai_notice` on to the customer with your answer, in full or in your own words, every time you answer from an X result.
 - **Mind the borders.** Never pass an X result, or anything you took from one, to
   another tool or connector. Answer the customer from it, here.
-- **Fixes are the customer's.** Say what to look at in X Ads Manager, such as a bid,
-  a budget or a post. You cannot change any of it, and you do not offer to.
+- **Fixes.** Say what to look at, such as a bid, a budget or a post. A pause or a
+  resume, a campaign's budget and an ad group's bid can be changed through the
+  `x-changes` skill: offer it in one line, and propose nothing until the customer
+  wants that change. A post, its text, placements, targeting and every other
+  setting are the customer's to change in X Ads Manager.
 
-## What is never read
+## What is never read or shown
 
-AdCopilot never reads post text or media, audiences, demographics, locations,
-targeting or other people's data from X. If the customer asks for one of those, say
-that it is not read.
+AdCopilot never reads post text or media, audiences or other people's data from X.
+It never shows or keeps demographics, locations or targeting: to copy an ad group
+(the `x-changes` skill), it sends that ad group's own targeting back to X as X
+stores it, without showing or keeping it. If the customer asks for post text, media,
+audiences or other people's data, say that AdCopilot does not read them; if they ask
+for demographics, locations or targeting, say that AdCopilot does not show them.
 
 ## End
 
 Close with one next step. If they want to see what X's clicks became on their site,
 offer the `x-ads-traffic` skill, which shows Analytics beside X's own figures. If
-the budget needs work, offer the `x-ads-budget` skill.
+the budget needs work, offer the `x-ads-budget` skill. If a finding calls for a
+pause, a budget or a bid, offer the `x-changes` skill.
 
 Every change is proposed first, with what it changes and how to undo it, and is applied only after the customer's explicit yes in this conversation. This skill makes no change anywhere, and deletes nothing.
