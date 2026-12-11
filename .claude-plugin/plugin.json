@@ -1,6 +1,6 @@
 {
   "name": "adcopilot-x-ads",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "X Ads (Twitter Ads) help in your AI client, through AdCopilot. Today it reads the X ad accounts you connect (campaigns, ad groups, promoted posts, funding and results for the last 30 days), audits them and checks pacing, bids and wasted spend from those results, and makes the changes you approve there: pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists. It also checks your X Pixel in Google Tag Manager, reports X traffic in Google Analytics (GA4), finds UTM mistakes, plans campaigns and drafts promoted-post copy. Every change is proposed first and made only on your yes, and it deletes nothing on X. Made by Atromx Intelligence, not by X.",
   "author": {
     "name": "Atromx Intelligence",

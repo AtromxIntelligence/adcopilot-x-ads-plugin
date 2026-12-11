@@ -6,10 +6,9 @@ description: Review the customer's connected X Ads (Twitter Ads) accounts throug
 # X Ads review
 
 The customer wants to know how their X Ads are doing. This skill reads their X ad
-accounts through the X connector, X Ads by AdCopilot, at
-`https://mcp.adcopilot.cloud/x/mcp`, which is
-separate from the AdCopilot connector for Google and has its own sign-in. This
-skill only reads. Nothing here changes a campaign, budget, bid or status, and you
+accounts through the X connector, X Ads by AdCopilot (the `x` entry this plugin
+brings), which is separate from the AdCopilot connector for Google and has its own
+sign-in. This skill only reads. Nothing here changes a campaign, budget, bid or status, and you
 never say that a change was made: a change follows the `x-changes` skill.
 
 ## Your first answer
@@ -22,7 +21,7 @@ not repeat it in later answers.
 ## Start
 
 Call `x_get_context` first, before any other X tool, with
-`source: "claude-plugin/adcopilot-x-ads/0.2.1"`. Send `source` exactly as written.
+`source: "claude-plugin/adcopilot-x-ads/0.2.2"`. Send `source` exactly as written.
 In a scheduled run (a Claude scheduled task or routine with nobody there to answer;
 this plugin schedules nothing, but one may exist) send `source: "claude-scheduled"`
 instead, read only, and change nothing.
@@ -113,9 +112,8 @@ you asked for. An older range is refused: say so, and offer the last 30 days.
 ## What is never read or shown
 
 AdCopilot never reads post text or media, audiences or other people's data from X.
-It never shows or keeps demographics, locations or targeting: to copy an ad group
-(the `x-changes` skill), it sends that ad group's own targeting back to X as X
-stores it, without showing or keeping it. If the customer asks for post text, media,
+It never shows or keeps demographics, locations or targeting, a copied ad group's
+(the `x-changes` skill) included. If the customer asks for post text, media,
 audiences or other people's data, say that AdCopilot does not read them; if they ask
 for demographics, locations or targeting, say that AdCopilot does not show them.
 

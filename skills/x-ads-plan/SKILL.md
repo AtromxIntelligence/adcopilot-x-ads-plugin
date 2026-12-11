@@ -20,7 +20,7 @@ not repeat it in later answers.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.1"` first,
+Call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.2"` first,
 before any other tool, and read only what its saved `profile` says about the
 customer's business: what they sell, where, and to whom. Send `source` exactly as
 written. In a scheduled run (a Claude scheduled task or routine with nobody there
@@ -45,7 +45,7 @@ facts they gave you or the profile holds.
 
 1. **Objective and the conversion to count.** Say which action on the site counts
    as the result. It can be counted only if the X Pixel records it, so if you do not
-   know that the pixel is installed, offer the `x-ads-tracking` skill before launch.
+   know that the pixel is in place, offer the `x-ads-tracking` skill before launch.
 2. **Audience.** From X's help pages on targeting, checked 23 October 2026:
    - Keywords. X recommends a mix of at least 25 relevant keywords. A hashtag
      version is included automatically, punctuation is not supported, and a

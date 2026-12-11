@@ -10,7 +10,7 @@ This plugin has two connectors, and each has its own sign-in: `adcopilot` for Go
 Tag Manager and Google Analytics, and `x`, the X Ads by AdCopilot connector, for your
 X ad accounts.
 
-Then call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.1"`,
+Then call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.2"`,
 before any other tool of the `adcopilot` connector, and `x_get_context` with the same
 `source`, before any other tool of the `x` connector. Send `source` exactly as
 written. In a scheduled run send `source: "claude-scheduled"` instead, read only,
@@ -27,8 +27,8 @@ Report, from what the servers return and nothing from memory:
   connected or not. For one that is not, say what connecting it unlocks in the
   server's own words (its `unlocks`) and give its `connect_url`. For one that needs
   to be signed in again or added again, say what its `next_step` says. These
-  products are connected inside AdCopilot at `https://app.adcopilot.cloud`, not in
-  this AI client, and a sign-in that reports nothing connected is the server working,
+  products are connected inside AdCopilot, on the AdCopilot dashboard, not in this
+  AI client, and a sign-in that reports nothing connected is the server working,
   not a fault.
 - **X**, from `x_get_context`: its `next_step` is information about the X
   connection; the steps for each value are the `x-connect` skill's own. Give
@@ -42,21 +42,22 @@ To sign in, by client. There are two sign-ins, one for `adcopilot` and one for `
 
 - **Cursor.** Sign in to each of the two servers, `adcopilot` and `x`, from Cursor's
   list of MCP servers.
-- **Claude Code.** Run `/mcp` and sign in to `adcopilot`, then to the entry the
-  plugin brings for X, which Claude Code shows as `plugin:adcopilot-x-ads:x`. If
-  `/mcp` lists `adcopilot` under another AdCopilot plugin, that is the same
-  connector, and the sign-in belongs to that entry.
+- **Claude Code.** Open Claude Code's list of MCP servers and sign in to
+  `adcopilot`, then to the entry the plugin brings for X, `x`, which that list
+  shows with this plugin's name, `adcopilot-x-ads`, in front of it. If the list
+  shows `adcopilot` under another AdCopilot plugin, that is the same connector, and
+  the sign-in belongs to that entry.
 - **Claude on the web, Cowork and the desktop app.** Open this plugin, then its
   Connectors tab, and connect `adcopilot`, then connect `x`.
 
 The plugin brings both connectors. Do not add either one by hand as a custom
 connector. Signing in to `x` lets your AI client reach the X connector: the first
 time, AdCopilot's page asks the customer to let the AI client use X Ads by AdCopilot,
-and they press Approve. Your X login itself is connected in AdCopilot, which the
+and they press Approve. The X login itself is connected in AdCopilot, which the
 `x-connect` skill walks through.
 
 End with the one next step that fits: the `review` command to review the X ad
 accounts, the `check` command to check the X Pixel in Tag Manager, or the `plan`
 command to plan a campaign and draft its posts.
 
-If `x_get_context` is not among your tools, that proves nothing, because the connector's tool list can be cached or out of date: call it anyway and believe what it says. If it cannot be called, the X sign-in is not done: say so, give the sign-in steps for the client in use (the `setup` command lists them), and never describe an X account you did not read.
+If `x_get_context` is not among your tools, that proves nothing, because the connector's tool list can be cached or out of date: call it anyway, and report the connection from its answer. If it cannot be called, the X sign-in is not done: say so, give the sign-in steps for the client in use (the `setup` command lists them), and never describe an X account you did not read.
