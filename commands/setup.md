@@ -43,9 +43,10 @@ To sign in, by client. There are two sign-ins, one for `adcopilot` and one for `
 - **Cursor.** Sign in to each of the two servers, `adcopilot` and `x`, from Cursor's
   list of MCP servers.
 - **Claude Code.** Open Claude Code's list of MCP servers and sign in to
-  `adcopilot`, then to the entry the plugin brings for X, which that list shows as
-  `plugin:adcopilot-x-ads:x`. If the list shows `adcopilot` under another AdCopilot
-  plugin, that is the same connector, and the sign-in belongs to that entry.
+  `adcopilot`, then to the entry the plugin brings for X, `x`, which that list
+  shows with this plugin's name, `adcopilot-x-ads`, in front of it. If the list
+  shows `adcopilot` under another AdCopilot plugin, that is the same connector, and
+  the sign-in belongs to that entry.
 - **Claude on the web, Cowork and the desktop app.** Open this plugin, then its
   Connectors tab, and connect `adcopilot`, then connect `x`.
 

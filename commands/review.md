@@ -5,7 +5,7 @@ description: Review your connected X ad accounts with X's own metrics, an audit,
 Follow the `x-review` skill.
 
 If the customer typed something after the command, use it to choose the ad account,
-the campaign or the dates, and do not ask for it again: $ARGUMENTS
+the campaign or the dates, and do not ask for it again.
 
 Offer the `x-ads-traffic` skill when the customer wants to see what X's clicks became
 on their site in Google Analytics (GA4), and the `x-changes` skill when they want a

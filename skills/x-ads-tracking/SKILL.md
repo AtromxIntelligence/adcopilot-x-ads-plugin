@@ -1,6 +1,6 @@
 ---
 name: x-ads-tracking
-description: Check through AdCopilot whether the X Pixel, the tag behind X Ads (Twitter Ads) conversion tracking, is set up in Google Tag Manager, name the proof that it fires, and stage the tag when the customer pastes X's code. Use when the user asks about the X Pixel, the Twitter pixel, X Ads or Twitter Ads conversion tracking, X's Events Manager, uwt.js, twq, X base code or event code, or whether their X tag fires.
+description: Check through AdCopilot whether the X Pixel, the tag behind X Ads (Twitter Ads) conversion tracking, is set up in Google Tag Manager, name the proof that it fires, and stage the tag when the customer pastes X's code. Use when the user asks about the X Pixel, the Twitter pixel, X Ads or Twitter Ads conversion tracking, X's Events Manager, X's uwt script, twq, X base code or event code, or whether their X tag fires.
 ---
 
 # X Pixel check in Tag Manager
@@ -44,11 +44,11 @@ From X's help page "Conversion tracking for websites", checked 23 October 2026:
 - The pixel has two parts. The base code goes on every page of the site. The
   event code records one action, such as a purchase or a lead, and needs the base
   code on the page.
-- The base code loads X's script file `uwt.js` from X's ads script host, defines
-  a function called `twq`, and calls it with `config` and the pixel id. An older
-  copy of the base code loads `uwt.js` from Twitter's old platform host, which
-  sends it on to the same file (checked 23 October 2026), so a tag that loads
-  `uwt.js` from either is X's base code.
+- The base code loads X's own JavaScript file, named `uwt`, from X's ads script
+  host, defines a function called `twq`, and calls it with `config` and the pixel
+  id. An older copy of the base code loads the same `uwt` script from Twitter's
+  old platform host, which sends it on to the same file (checked 23 October
+  2026), so a tag that loads the `uwt` script from either is X's base code.
 - Event code calls `twq` with `event`, an event id of the form
   `tw-<pixel id>-<event id>`, and optional parameters such as value and currency.
 - An event can also be defined in X's Events Manager by URL rules, with no event
@@ -71,7 +71,7 @@ From X's help page "Conversion tracking for websites", checked 23 October 2026:
 4. `gtm_list_version_headers` for the container.
 
 Find the X Pixel among the tags: a Custom HTML tag (type `html`) whose code loads
-X's `uwt.js` or calls `twq`. X's own Tag Manager guide
+X's `uwt` script or calls `twq`. X's own Tag Manager guide
 describes Custom HTML tags. A tag built from a gallery template is possible too;
 read its parameters the same way. When you cannot tell what a tag sends, say so
 and send the customer to X's screens below.
@@ -116,8 +116,6 @@ proof, from X's help page, checked 23 October 2026, and at the time of writing:
 - In Events Manager, an event's menu has View Activity, a Recent Activity Log
   with a sample of the data X received, the parameters sent and the host name of
   the site that sent them.
-- X also lists its X Pixel Helper for Google Chrome, which shows the pixel's
-  tracking status and error codes on a page.
 - Tag Manager's own Preview mode shows which tags fired on a page (at the time of
   writing).
 
@@ -171,10 +169,10 @@ From X's help page, checked 23 October 2026, and at the time of writing: in the
 ads account, Tools, then Events Manager, then Add event source, and agree to X's
 terms. X creates the base pixel. Then Add events: give the event a name, choose its
 type (X lists Page view, Add to cart, Lead, Added payment info, Purchase and
-Custom) and an attribution window. X recommends defining an event with code, and
-says its parameters (value, currency, contents and others) work only for events
-defined with code. Ticking a parameter box only makes a template, so the code must
-pass the real values. If the customer uses both the pixel and the Conversion API,
+Custom) and the attribution window it counts in. X recommends defining an event
+with code, and says its parameters (value, currency, contents and others) work
+only for events defined with code. Ticking a parameter box only makes a template,
+so the code must pass the real values. If the customer uses both the pixel and the Conversion API,
 X recommends the `conversion_id` parameter on both so X can match them.
 
 Never propose adding a visitor's personal details to event code: that is the

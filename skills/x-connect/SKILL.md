@@ -75,9 +75,7 @@ AdCopilot's docs and AdCopilot's privacy policy say what is kept and for how lon
   shows or keeps locations or targeting.
 - It keeps the X sign-in encrypted, and deletes it at once when the customer
   disconnects X Ads in AdCopilot.
-- AdCopilot does not train AI models on X data, and X does not allow its data to be
-  used for that, so the customer may want to turn off any setting in their AI
-  assistant that lets it train on their conversations.
+- AdCopilot does not train AI models on X data.
 
 ## Changes
 

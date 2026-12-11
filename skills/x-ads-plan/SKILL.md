@@ -45,7 +45,7 @@ facts they gave you or the profile holds.
 
 1. **Objective and the conversion to count.** Say which action on the site counts
    as the result. It can be counted only if the X Pixel records it, so if you do not
-   know that the pixel is installed, offer the `x-ads-tracking` skill before launch.
+   know that the pixel is in place, offer the `x-ads-tracking` skill before launch.
 2. **Audience.** From X's help pages on targeting, checked 23 October 2026:
    - Keywords. X recommends a mix of at least 25 relevant keywords. A hashtag
      version is included automatically, punctuation is not supported, and a
