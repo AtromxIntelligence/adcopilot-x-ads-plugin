@@ -11,4 +11,4 @@ Offer the `x-ads-traffic` skill when the customer wants to see what X's clicks b
 on their site in Google Analytics (GA4), and the `x-changes` skill when they want a
 pause, a resume, a budget or a bid changed, proposed first and made only on their yes.
 
-If `x_get_context` is not among your tools, that proves nothing, because the connector's tool list can be cached or out of date: call it anyway and believe what it says. If it cannot be called, the X sign-in is not done: say so, give the sign-in steps for the client in use (the `setup` command lists them), and never describe an X account you did not read.
+If `x_get_context` is not among your tools, that proves nothing, because the connector's tool list can be cached or out of date: call it anyway, and report the connection from its answer. If it cannot be called, the X sign-in is not done: say so, give the sign-in steps for the client in use (the `setup` command lists them), and never describe an X account you did not read.

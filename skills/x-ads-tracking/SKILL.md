@@ -6,9 +6,8 @@ description: Check through AdCopilot whether the X Pixel, the tag behind X Ads (
 # X Pixel check in Tag Manager
 
 The customer wants to know whether their X Ads tracking is in place on their site.
-This skill reads their Google Tag Manager through the AdCopilot connector at
-`https://mcp.adcopilot.cloud/mcp` and, on their yes, stages tags there. AdCopilot
-reads no X figure: the pixel is checked from the tags in Tag Manager, and what only
+This skill reads their Google Tag Manager through the AdCopilot connector
+(`adcopilot`) and, on their yes, stages tags there. AdCopilot reads no X figure: the pixel is checked from the tags in Tag Manager, and what only
 X's own screens can show is named below. For how the campaigns did, the `x-review`
 skill reads the customer's connected X ad accounts.
 
@@ -21,7 +20,7 @@ not repeat it in later answers.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.1"` first,
+Call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.2"` first,
 before any other tool. Send `source` exactly as written. In a scheduled run (a
 Claude scheduled task or routine with nobody there to answer; this plugin
 schedules nothing, but one may exist) send `source: "claude-scheduled"` instead,
@@ -45,18 +44,19 @@ From X's help page "Conversion tracking for websites", checked 23 October 2026:
 - The pixel has two parts. The base code goes on every page of the site. The
   event code records one action, such as a purchase or a lead, and needs the base
   code on the page.
-- The base code loads `https://static.ads-twitter.com/uwt.js`, defines a function
-  called `twq`, and calls it with `config` and the pixel id. The older address
-  `platform.twitter.com/uwt.js` redirects to the same file (checked 23 October
-  2026), so a tag that loads either is X's base code.
+- The base code loads X's script file `uwt.js` from X's ads script host, defines
+  a function called `twq`, and calls it with `config` and the pixel id. An older
+  copy of the base code loads `uwt.js` from Twitter's old platform host, which
+  sends it on to the same file (checked 23 October 2026), so a tag that loads
+  `uwt.js` from either is X's base code.
 - Event code calls `twq` with `event`, an event id of the form
   `tw-<pixel id>-<event id>`, and optional parameters such as value and currency.
 - An event can also be defined in X's Events Manager by URL rules, with no event
   code at all. A site with no event tags may still have events, and this check
   cannot see them.
-- X offers a second route, the Conversion API, which sends events from a server
-  and needs no tag on the page. If the customer uses only that, nothing here will
-  show it.
+- X offers a second route, its Conversion API, which a developer sets up on the
+  customer's own systems and which needs no tag on the page. If the customer uses
+  only that, nothing here will show it.
 
 ## Read the container
 
@@ -70,8 +70,8 @@ From X's help page "Conversion tracking for websites", checked 23 October 2026:
 3. `gtm_list_tags` and `gtm_list_triggers` for each workspace you read.
 4. `gtm_list_version_headers` for the container.
 
-Find the X Pixel among the tags: a Custom HTML tag (type `html`) whose code holds
-`static.ads-twitter.com/uwt.js` or a `twq(` call. X's own Tag Manager guide
+Find the X Pixel among the tags: a Custom HTML tag (type `html`) whose code loads
+X's `uwt.js` or calls `twq`. X's own Tag Manager guide
 describes Custom HTML tags. A tag built from a gallery template is possible too;
 read its parameters the same way. When you cannot tell what a tag sends, say so
 and send the customer to X's screens below.
@@ -107,7 +107,7 @@ server returned them), and never a number or a name you did not read:
 What you read is a list of tags. You did not watch a page load, so name the
 proof, from X's help page, checked 23 October 2026, and at the time of writing:
 
-- X's Events Manager, in the ads account at ads.x.com under Tools, shows each
+- X's Events Manager, in the customer's X ads account under Tools, shows each
   event's status: Active (activity in the last 24 hours), Inactive, or No recent
   activity. The base code's own events, "Site Visit" and "Landing Page View", are
   created for it. The status moves only after someone visits a tagged page. X
@@ -116,8 +116,8 @@ proof, from X's help page, checked 23 October 2026, and at the time of writing:
 - In Events Manager, an event's menu has View Activity, a Recent Activity Log
   with a sample of the data X received, the parameters sent and the host name of
   the site that sent them.
-- X also lists the X Pixel Helper, a Google Chrome extension that shows the
-  pixel's tracking status and error codes.
+- X also lists its X Pixel Helper for Google Chrome, which shows the pixel's
+  tracking status and error codes on a page.
 - Tag Manager's own Preview mode shows which tags fired on a page (at the time of
   writing).
 
@@ -177,9 +177,9 @@ defined with code. Ticking a parameter box only makes a template, so the code mu
 pass the real values. If the customer uses both the pixel and the Conversion API,
 X recommends the `conversion_id` parameter on both so X can match them.
 
-Whether to pass an email address or a phone number in event code is the
-customer's privacy decision; X's page describes it, and you propose none. Where X's
-screen differs from this, X's screen is the referee.
+Never propose adding a visitor's personal details to event code: that is the
+customer's own privacy decision. Where X's screen differs from this, X's screen is
+the referee.
 
 ## Side by side with X
 
