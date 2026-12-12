@@ -1,10 +1,10 @@
 # AdCopilot for X Ads (Twitter Ads)
 
 X Ads (Twitter Ads) help in your AI client, through AdCopilot. This plugin gives
-Claude the steps to read and review the X ad accounts you connect, to make the changes
-you approve there, to check your X Pixel in Google Tag Manager, to read X traffic and
-conversions in Google Analytics (GA4), and to plan and write for X Ads. It works through
-two connectors: the AdCopilot connector (`adcopilot`), which reaches your Google products,
+Claude the steps to read and review the X ad accounts you connect, to make changes
+there, each proposed first, to check your X Pixel in Google Tag Manager, to read X
+traffic and conversions in Google Analytics (GA4), and to plan and write for X Ads. It
+works through two connectors: the AdCopilot connector (`adcopilot`), which reaches your Google products,
 and the X Ads by AdCopilot connector (`x`), which reads and changes your X ad accounts.
 
 Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or endorsed by X Corp. X and Twitter are trademarks of X Corp. Not related to other products named AdCopilot.
@@ -20,7 +20,7 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
   one before, spend with no results, and bids against the real cost. These are
   AdCopilot's own checks and arithmetic on X's figures, and they read nothing more
   from X.
-- **Makes the changes you approve** in your X ad accounts, each proposed first with its before and after and made only after your yes in the conversation: pause or resume a campaign, ad group or promoted post (`x_set_status`), a campaign's daily or total budget (`x_update_budget`), an ad group's bid (`x_update_bid`), new campaigns (`x_create_campaign`) and new ad groups copied from one you have (`x_create_ad_group`), created paused, for you to switch on in X Ads, and promoting a post that already exists (`x_promote_post`) in a paused ad group. It deletes nothing on X and writes no post text. Changes need write access on your X login, which you give only if you choose; the reads work without it.
+- **Makes changes** in your X ad accounts, each proposed first with its before and after: pause or resume a campaign, ad group or promoted post (`x_set_status`), a campaign's daily or total budget (`x_update_budget`), an ad group's bid (`x_update_bid`), new campaigns (`x_create_campaign`) and new ad groups copied from one you have (`x_create_ad_group`), created paused, for you to switch on in X Ads, and promoting a post that already exists (`x_promote_post`) in a paused ad group. It deletes nothing on X and writes no post text. Changes need write access on your X login, which you give only if you choose; the reads work without it.
 - **Keeps X on its own.** X figures are never added to figures from any other source.
   Beside X traffic from Analytics it shows X's own figure of the same kind and names each source.
 - **Checks your X Pixel in Google Tag Manager** (`gtm_list_accounts`,
@@ -48,7 +48,7 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
 
 Every skill and command opens with this, once:
 
-> Today this plugin reads and reviews the X ad accounts you connect (campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days) and makes the changes you approve there (pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation.
+> Today this plugin reads and reviews the X ad accounts you connect (campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days) and makes changes there (pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. AdCopilot proposes each change first.
 
 From X it never reads post text or media, audiences or other people's data.
 It never shows or keeps demographics, locations or targeting: to copy an ad group, it sends that ad group's own targeting back to X as X stores it, without showing or keeping it.
@@ -103,7 +103,7 @@ follows the `x-ads-plan` skill. In Claude Code they are named
 
 Seven skills. `x-connect` connects your X login and passes on the link, the plan line and any
 reconnect reason exactly as the X connector sends them. `x-review` reviews your X ad accounts,
-and `x-changes` makes the changes you approve there, one at a time, each proposed first.
+and `x-changes` makes changes there, one at a time, each proposed first.
 `x-ads-tracking`, `x-ads-traffic`, `x-ads-plan` and `x-ads-budget` are the X Pixel check, X
 traffic in Analytics, the campaign plan and budget pacing. Every skill that uses a tool starts
 with its connector's first call, `get_org_context` or `x_get_context`.
@@ -122,24 +122,29 @@ After you sign in, ask in your own words. For example:
 - "Plan a campaign for our launch and draft three promoted posts under 280 characters."
 - "Pause the X campaign that spent with no results, and lower that ad group's bid by 10%."
 
+## How changes are made
+
+AdCopilot proposes each change first. For a hard stop, set your AI client to ask before AdCopilot's write tools: Needs approval in Claude; in Cursor, set the run mode to Allowlist and keep them off the allowlist (Cursor's cloud agents never ask). On X, AdCopilot refuses a resume, or a budget or bid raise over 20% on something running, until the amount is confirmed in a second call.
+
 ## What it will not do
 
-- Change anything, in Google or in your X ad account, without your explicit yes, after
-  it has told you what the change is and how to undo it.
+- Switch on what it creates in your X ad account. New campaigns and ad groups start paused, a post is promoted
+  only into a paused ad group, and AdCopilot refuses to switch on what it created: you do that in X Ads.
 - Read post text, media or audiences, or show or keep demographics, locations or targeting. To copy an ad group, it sends that ad group's own targeting back to X as X stores it, without showing or keeping it.
 - Add X figures to figures from any other source.
 - Publish Tag Manager. Staged tags wait for your own Submit and Publish.
-- Delete anything. Its skills call no tool that deletes or removes, and neither
-  connector has a tool that deletes in Tag Manager, Analytics or your X ad account.
+- Delete anything in your X ad account, Tag Manager or Analytics. Its skills call no tool that deletes or
+  removes, and neither connector has a tool that deletes there. The `adcopilot` connector also reaches
+  Google Ads, where it never removes a campaign, ad or keyword in one step.
 - Set up X's server-side Conversion API, write post text, set an ad group's targeting
   other than by copying one you have, check your ads against X's ad policies, or promise a result.
 
 ## Data
 
-The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in.
+The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and writes your Google products through Google's APIs with your Google sign-in.
 
 The X Ads by AdCopilot connector at mcp.adcopilot.cloud/x/mcp reads your X ad accounts with your own X sign-in
-and, if you give it write access on X, makes the changes you approve there. AdCopilot keeps your X sign-in
+and, if you give it write access on X, makes changes there, each proposed first. AdCopilot keeps your X sign-in
 and the ad accounts it reaches with your role on each, encrypted, a keyed fingerprint of each campaign and ad
 group it creates and each post it promotes, with its ID encrypted, for 90 days, and a 90-day log of which tool
 ran, with no campaign data. To copy an ad group, it reads that ad group's targeting from X and sends it straight
@@ -177,7 +182,7 @@ To report a security problem, write to support@adcopilot.cloud rather than openi
 
 **0.2.2 (2026-12-11)**: text only. The skills and commands name AdCopilot's dashboard, the two connectors and X's own pages in words instead of web addresses, and the Claude Code sign-in steps name the list of MCP servers and the `x` entry under this plugin's name instead of a command. The commands read what you type after them without a placeholder. The UTM tagging is a list of four parameters, and the paid-medium rule is said in words. The X Pixel check names X's `uwt` script without its file ending and no longer names a browser add-on; its proof is X's Events Manager and Tag Manager's Preview. The `x-connect` skill says what connecting does in a few plain lines and leaves the full text to AdCopilot's connect page, its docs and its privacy policy; what your AI assistant keeps is said with every X answer and in this README. The tools, the two connectors and what each skill and command does are as in 0.2.1.
 
-**0.2.1 (2026-12-04, written against AdCopilot v2.46.52, X changes live since 2026-12-03)**: names the six change tools the X connector serves beside its twelve reads and reviews, 18 X tools in all: `x_set_status`, `x_update_budget`, `x_update_bid`, `x_create_campaign`, `x_create_ad_group` and `x_promote_post`. A new skill, `x-changes`, proposes each change with its before and after and makes it only after your yes in the conversation; new campaigns and ad groups are created paused, for you to switch on in X Ads. The sentence every skill and command opens with, this README, the manifest and the marketplace entry no longer say read only, and the review, plan and budget skills offer `x-changes` where a pause, a budget or a bid fits.
+**0.2.1 (2026-12-04, written against AdCopilot v2.46.52, X changes live since 2026-12-03)**: names the six change tools the X connector serves beside its twelve reads and reviews, 18 X tools in all: `x_set_status`, `x_update_budget`, `x_update_bid`, `x_create_campaign`, `x_create_ad_group` and `x_promote_post`. A new skill, `x-changes`, proposes each change with its before and after and asks for your yes in the conversation; new campaigns and ad groups are created paused, for you to switch on in X Ads. The sentence every skill and command opens with, this README, the manifest and the marketplace entry no longer say read only, and the review, plan and budget skills offer `x-changes` where a pause, a budget or a bid fits.
 
 **0.2.0 (2026-11-25, written against AdCopilot v2.46.45, live since 2026-11-25)**: adds the X Ads by AdCopilot connector (`x`, at https://mcp.adcopilot.cloud/x/mcp) beside `adcopilot`, with seven reads and five review tools for your X ad accounts, all read only. New skills `x-connect` and `x-review`, a new `review` command, and `setup` covers both sign-ins. The four 0.1 skills show X's own figure beside Analytics figures for X traffic, each source named, never added together. Results by day and by placement.
 

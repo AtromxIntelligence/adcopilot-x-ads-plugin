@@ -16,7 +16,7 @@ dashboard under Platforms, not in this AI client.
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads and reviews the X ad accounts you connect (campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days) and makes the changes you approve there (pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation.
+> Today this plugin reads and reviews the X ad accounts you connect (campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days) and makes changes there (pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. AdCopilot proposes each change first.
 
 ## Start
 
@@ -79,16 +79,16 @@ AdCopilot's docs and AdCopilot's privacy policy say what is kept and for how lon
 
 ## Changes
 
-Connecting X lets AdCopilot read. The changes the customer approves (the
-`x-changes` skill) also need X's permission to make changes on their X login, which
-they give only if they choose. Their reads keep working either way.
+Connecting X lets AdCopilot read. Changes (the `x-changes` skill) also need X's
+permission to make changes on their X login, which they give only if they choose.
+Their reads keep working either way.
 
 - When a change's answer says that permission is missing, pass its answer on as
   sent. Only the customer decides whether to give it.
 - When `x_get_context` carries `changes_line`, pass it on exactly as sent: the
   change tools are not available on this connection yet, and the reads still work.
-- Each change is proposed first and made only after the customer's yes, never in a
-  scheduled task. AdCopilot deletes nothing on X, and new campaigns and ad groups
+- Each change is proposed first, and none is made in a scheduled task.
+  AdCopilot deletes nothing on X, and new campaigns and ad groups
   start paused, for the customer to switch on in X Ads.
 
 ## What never to do

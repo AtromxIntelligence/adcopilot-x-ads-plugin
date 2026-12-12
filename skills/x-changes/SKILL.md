@@ -1,6 +1,6 @@
 ---
 name: x-changes
-description: Make a change in the customer's X Ads (Twitter Ads) account through AdCopilot for X Ads, each change proposed first and made only after the customer's explicit yes in the conversation. Pause or resume a campaign, ad group or promoted post; change a campaign's daily or total budget or an ad group's bid; create a paused campaign or a paused copy of an ad group; or promote a post that already exists in a paused ad group. Use when the user asks to change, pause, resume, raise, lower, create or promote something in X Ads or Twitter Ads.
+description: Make a change in the customer's X Ads (Twitter Ads) account through AdCopilot for X Ads, each change proposed first with its before and after. Pause or resume a campaign, ad group or promoted post; change a campaign's daily or total budget or an ad group's bid; create a paused campaign or a paused copy of an ad group; or promote a post that already exists in a paused ad group. Use when the user asks to change, pause, resume, raise, lower, create or promote something in X Ads or Twitter Ads.
 ---
 
 # Change an X ad account
@@ -15,7 +15,7 @@ Six tools make changes: `x_set_status`, `x_update_budget`, `x_update_bid`,
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads and reviews the X ad accounts you connect (campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days) and makes the changes you approve there (pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation.
+> Today this plugin reads and reviews the X ad accounts you connect (campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days) and makes changes there (pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. AdCopilot proposes each change first.
 
 ## Before any change
 
