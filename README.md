@@ -28,8 +28,8 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
   `gtm_list_triggers`, `gtm_list_version_headers`). It finds X's base code and event
   code in your tags, says which pixel id and trigger they use and whether they sit in
   a draft, and names the proof that the pixel fires. When you paste the code from your
-  own Events Manager, it proposes a Custom HTML tag and a thank-you-page trigger and,
-  on your yes, stages them (`gtm_create_trigger` and `gtm_create_tag`, with
+  own Events Manager, it proposes a Custom HTML tag and a thank-you-page trigger first,
+  then stages them (`gtm_create_trigger` and `gtm_create_tag`, with
   `gtm_list_built_in_variables` and `gtm_enable_built_in_variable` for the Page Path
   variable). Staged means in a workspace named AdCopilot, never published.
 - **Reads X traffic and key events in Google Analytics (GA4)**
@@ -101,12 +101,11 @@ follows the `x-ads-plan` skill. In Claude Code they are named
 `/adcopilot-x-ads:setup`, `/adcopilot-x-ads:review`, `/adcopilot-x-ads:check` and
 `/adcopilot-x-ads:plan`.
 
-Seven skills. `x-connect` connects your X login and passes on the link, the plan line and any
-reconnect reason exactly as the X connector sends them. `x-review` reviews your X ad accounts,
-and `x-changes` makes changes there, one at a time, each proposed first.
-`x-ads-tracking`, `x-ads-traffic`, `x-ads-plan` and `x-ads-budget` are the X Pixel check, X
-traffic in Analytics, the campaign plan and budget pacing. Every skill that uses a tool starts
-with its connector's first call, `get_org_context` or `x_get_context`.
+Seven skills. `x-connect` connects your X login and passes on the link, the plan line and any reconnect
+reason exactly as the X connector sends them. `x-review` reviews your X ad accounts, and `x-changes` makes
+changes there, one at a time, each proposed first. `x-ads-tracking`, `x-ads-traffic`, `x-ads-plan` and
+`x-ads-budget` are the X Pixel check, X traffic in Analytics, the campaign plan and budget pacing. Every
+skill that uses a tool starts with its connector's first call, `get_org_context` or `x_get_context`.
 
 Every figure it shows from Analytics is the tool's figure, and every figure from X is
 X's. A figure you give it is labelled as yours.
@@ -128,16 +127,12 @@ AdCopilot proposes each change first. For a hard stop, set your AI client to ask
 
 ## What it will not do
 
-- Switch on what it creates in your X ad account. New campaigns and ad groups start paused, a post is promoted
-  only into a paused ad group, and AdCopilot refuses to switch on what it created: you do that in X Ads.
+- Switch on what it creates in your X ad account. New campaigns and ad groups start paused, a post is promoted only into a paused ad group, and AdCopilot refuses to switch on what it created: you do that in X Ads.
 - Read post text, media or audiences, or show or keep demographics, locations or targeting. To copy an ad group, it sends that ad group's own targeting back to X as X stores it, without showing or keeping it.
 - Add X figures to figures from any other source.
 - Publish Tag Manager. Staged tags wait for your own Submit and Publish.
-- Delete anything in your X ad account, Tag Manager or Analytics. Its skills call no tool that deletes or
-  removes, and neither connector has a tool that deletes there. The `adcopilot` connector also reaches
-  Google Ads, where it never removes a campaign, ad or keyword in one step.
-- Set up X's server-side Conversion API, write post text, set an ad group's targeting
-  other than by copying one you have, check your ads against X's ad policies, or promise a result.
+- Delete anything in your X ad account, Tag Manager or Analytics. Its skills call no tool that deletes or removes, and neither connector has a tool that deletes there. The `adcopilot` connector also reaches Google Ads, where it never removes a campaign, ad or keyword in one step.
+- Set up X's server-side Conversion API, write post text, set an ad group's targeting other than by copying one you have, check your ads against X's ad policies, or promise a result.
 
 ## Data
 
