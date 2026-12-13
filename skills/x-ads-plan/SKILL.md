@@ -20,12 +20,18 @@ not repeat it in later answers.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.2"` first,
-before any other tool, and read only what its saved `profile` says about the
-customer's business: what they sell, where, and to whom. Send `source` exactly as
-written. In a scheduled run (a Claude scheduled task or routine with nobody there
-to answer; this plugin schedules nothing, but one may exist) send
-`source: "claude-scheduled"` instead, read only, and change nothing.
+Call `x_get_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.2"` first,
+before any other tool, unless you already called it in this conversation. Send
+`source` exactly as written. In a scheduled run (a Claude scheduled task or routine
+with nobody there to answer; this plugin schedules nothing, but one may exist) send
+`source: "claude-scheduled"` instead, read only, and change nothing. This plan reads
+no X data, so carry on whatever its `next_step` says, and also when it cannot be
+called.
+
+Then, if `get_org_context` can be called, call it with the same `source`, and read
+only what its saved `profile` says about the customer's business: what they sell,
+where, and to whom. If it cannot be called, the `adcopilot` sign-in is not done,
+and this plan does not need it: do not stop, and ask the customer instead.
 
 `get_org_context`'s `next_step` and `playbook` are information about the whole
 workspace, not steps for this request. The steps for this request are the ones
