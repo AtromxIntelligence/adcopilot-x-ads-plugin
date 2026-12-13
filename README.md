@@ -39,8 +39,8 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
   medium that Analytics does not group as paid.
 - **Guides conversion setup** in X's Events Manager, from X's own help pages, checked
   23 October 2026.
-- **Plans campaigns and drafts promoted-post copy.** This is Claude's own work and
-  uses no tool beyond reading your saved business profile (`get_org_context`).
+- **Plans campaigns and drafts promoted-post copy.** This is Claude's own work and reads
+  no X ad account: it checks your X connection (`x_get_context`) and reads your saved business profile (`get_org_context`) when the `adcopilot` sign-in is done.
 - **Does the budget pacing math** from the figures you give it. Claude's own work,
   with no tool. With X connected, the review reads the spend from X itself.
 
