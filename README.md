@@ -67,21 +67,21 @@ plan includes.
 
 **Claude on the web, Cowork and the desktop app.** Open Customize, then Plugins,
 search for AdCopilot for X Ads, and Add it. Then open the plugin's Connectors tab,
-Connect `adcopilot` and `x`, and sign in to each.
+Connect `x` first and sign in. Connect `adcopilot` only if you also use Google Tag Manager or Google Analytics.
 
 **Claude Code.** Run `/plugin marketplace add AtromxIntelligence/adcopilot-x-ads-plugin`,
 then `/plugin install adcopilot-x-ads@adcopilot-x-ads-plugin`, then `/mcp` to sign in
-to `adcopilot` and to `x`, which Claude Code shows as `plugin:adcopilot-x-ads:x`.
+to `x` first, which Claude Code shows as `plugin:adcopilot-x-ads:x`. Sign in to `adcopilot` only if you also use Google Tag Manager or Google Analytics.
 
 The first time you sign in to `x`, AdCopilot's page asks you to let your AI client use
 X Ads by AdCopilot. Press **Approve**.
 
-**Then, once,** connect your Google products in AdCopilot at https://app.adcopilot.cloud.
-For this plugin that is Google Tag Manager and Google Analytics. Which containers and
-properties the plugin can see depends on the Google login you connect. Then connect
-your X login on the AdCopilot dashboard, under Platforms: the `setup` command gives
-you the link. Which X ad accounts the plugin can read depends on your role on each
-one at X, and AdCopilot reads only the ones switched on there.
+**Then, once,** connect your X login on the AdCopilot dashboard, under Platforms: the
+`setup` command gives you the link. Which X ad accounts the plugin can read depends on
+your role on each one at X, and AdCopilot reads only the ones switched on there. Only
+if you also use Google Tag Manager or Google Analytics, connect them in AdCopilot at
+https://app.adcopilot.cloud. Which containers and properties the plugin can see
+depends on the Google login you connect.
 
 ## Already use another AdCopilot plugin?
 

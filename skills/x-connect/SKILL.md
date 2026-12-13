@@ -44,8 +44,10 @@ rewrite, shorten or add to a link or a sentence it gives you.
 - `not_on_plan`: X Ads is not available on this workspace's current plan. Say so by
   passing on `plan_line` exactly as sent, word for word, add nothing of your own (no
   price, no plan name, no rule), and call no other X tool.
-- `switch_on_accounts`: X is connected, but no ad account is switched on yet. The
-  workspace owner switches ad accounts on in AdCopilot, on the dashboard under
+- `switch_on_accounts`: X is connected, but no ad account is switched on yet. New
+  ad accounts that X has approved switch on by themselves when X is connected, as
+  many as the plan has room for. An owner or a member of the workspace can switch
+  on the accounts their own X login reaches, in AdCopilot, on the dashboard under
   Platforms. Say which accounts `accounts` lists, by name.
 - `suspended`: pass on `suspended_line` exactly as sent.
 - `not_available`: say that X is not available for this workspace, and no more.
