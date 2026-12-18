@@ -19,7 +19,7 @@ not repeat it in later answers.
 
 ## Before any change
 
-Call `x_get_context` first, with `source: "claude-plugin/adcopilot-x-ads/0.2.2"`,
+Call `x_get_context` first, with `source: "claude-plugin/adcopilot-x-ads/0.2.3"`,
 unless you already called it in this conversation. Send `source` exactly as written.
 In a scheduled run (a Claude scheduled task or routine with nobody there to answer;
 this plugin schedules nothing, but one may exist) send `source: "claude-scheduled"`
