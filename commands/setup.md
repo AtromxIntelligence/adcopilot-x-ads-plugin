@@ -7,10 +7,10 @@ Open your first answer with this, in these words, once:
 > Today this plugin reads and reviews the X ad accounts you connect (campaigns, ad groups, promoted posts, funding sources and their results for the last 30 days) and makes changes there (pause or resume, a campaign's budget, an ad group's bid, new campaigns and ad groups, created paused, for you to switch on in X Ads, and promoting a post that already exists), checks your X Pixel and tags in Google Tag Manager, reads X traffic and key events in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does the budget pacing math. AdCopilot proposes each change first.
 
 This plugin has two connectors, and each has its own sign-in: `x`, the X Ads by
-AdCopilot connector, for your X ad accounts, and `adcopilot` for Google Tag Manager
+AdCopilot connector (made and run by Atromx Intelligence, not by X Corp), for your X ad accounts, and `adcopilot` for Google Tag Manager
 and Google Analytics, only if the customer also uses them.
 
-Then call `x_get_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.3"`,
+Then call `x_get_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.4"`,
 before any other tool of the `x` connector, and `get_org_context` with the same
 `source`, before any other tool of the `adcopilot` connector. Send `source` exactly as
 written. In a scheduled run send `source: "claude-scheduled"` instead, read only,

@@ -21,7 +21,7 @@ not repeat it in later answers.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.3"` first,
+Call `get_org_context` with `source: "claude-plugin/adcopilot-x-ads/0.2.4"` first,
 before any other tool. Send `source` exactly as written. In a scheduled run (a
 Claude scheduled task or routine with nobody there to answer; this plugin
 schedules nothing, but one may exist) send `source: "claude-scheduled"` instead,
@@ -127,7 +127,7 @@ skill changes no link; the customer edits their ads in X.
 When you show a Google Analytics (GA4) figure for X traffic beside an X campaign, also show X's own figure of the same kind for that campaign (link clicks, Click Rate, CPLC, CPA), name each source, and never add the two into one total.
 
 X's figure comes from the X connector and never from Analytics. Call `x_get_context`
-first, with `source: "claude-plugin/adcopilot-x-ads/0.2.3"` (in a scheduled run
+first, with `source: "claude-plugin/adcopilot-x-ads/0.2.4"` (in a scheduled run
 `source: "claude-scheduled"`, read only, and change nothing). When its `next_step`
 is `ready`, call `x_campaigns` for the same dates in the ad account's own time zone
 (X results here cover the last 30 days, so for older dates give no X figure and say

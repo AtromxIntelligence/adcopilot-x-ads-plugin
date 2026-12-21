@@ -9,7 +9,7 @@
     {
       "name": "adcopilot-x-ads",
       "source": "./",
-      "description": "Reads your connected X ad accounts, audits them and makes changes there (pause or resume, budgets, bids, new campaigns and ad groups created paused, and promoting a post that already exists), checks your X Pixel in Google Tag Manager, reports X traffic and conversions in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does budget pacing math. AdCopilot proposes each change first.",
+      "description": "Reads your connected X ad accounts, audits them and makes changes there (pause or resume, budgets, bids, new campaigns and ad groups created paused, and promoting a post that already exists), checks your X Pixel in Google Tag Manager, reports X traffic and conversions in Google Analytics (GA4), checks UTM tags, guides conversion setup, plans campaigns, drafts post copy and does budget pacing math. AdCopilot proposes each change first. Made by Atromx Intelligence, not by X.",
       "category": "Marketing"
     }
   ]
