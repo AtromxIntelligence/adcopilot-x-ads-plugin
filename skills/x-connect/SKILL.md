@@ -6,8 +6,8 @@ description: Connect the customer's X login to AdCopilot for X Ads (Twitter Ads)
 # Connect X to AdCopilot
 
 The customer wants AdCopilot to read their X ad accounts, or wants to know why it
-cannot. The X connector, X Ads by AdCopilot (the `x` entry this plugin brings), is
-not the AdCopilot connector for Google. It has its own sign-in, its own first call
+cannot. The X connector, X Ads by AdCopilot (the `x` entry this plugin brings, made and run
+by Atromx Intelligence, not by X Corp), is not the AdCopilot connector for Google. It has its own sign-in, its own first call
 and its own tools, and the customer's X login is connected in AdCopilot, on the
 dashboard under Platforms, not in this AI client.
 
@@ -21,7 +21,7 @@ not repeat it in later answers.
 ## Start
 
 Call `x_get_context` first, before any other X tool, with
-`source: "claude-plugin/adcopilot-x-ads/0.2.3"`. Send `source` exactly as written.
+`source: "claude-plugin/adcopilot-x-ads/0.2.4"`. Send `source` exactly as written.
 In a scheduled run (a Claude scheduled task or routine with nobody there to answer;
 this plugin schedules nothing, but one may exist) send `source: "claude-scheduled"`
 instead, read only, and change nothing. It is never counted against the daily

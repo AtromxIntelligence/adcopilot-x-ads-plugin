@@ -5,7 +5,7 @@ Claude the steps to read and review the X ad accounts you connect, to make chang
 there, each proposed first, to check your X Pixel in Google Tag Manager, to read X
 traffic and conversions in Google Analytics (GA4), and to plan and write for X Ads. It
 works through two connectors: the AdCopilot connector (`adcopilot`), which reaches your Google products,
-and the X Ads by AdCopilot connector (`x`), which reads and changes your X ad accounts.
+and the X Ads by AdCopilot connector (`x`), made and run by Atromx Intelligence, not by X Corp, which reads and changes your X ad accounts.
 
 Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or endorsed by X Corp. X and Twitter are trademarks of X Corp. Not related to other products named AdCopilot.
 
@@ -67,7 +67,7 @@ plan includes.
 
 **Claude on the web, Cowork and the desktop app.** Open Customize, then Plugins,
 search for AdCopilot for X Ads, and Add it. Then open the plugin's Connectors tab,
-Connect `x` first and sign in. Connect `adcopilot` only if you also use Google Tag Manager or Google Analytics.
+Connect `x` (X Ads by AdCopilot, made and run by Atromx Intelligence, not by X Corp) first and sign in. Connect `adcopilot` only if you also use Google Tag Manager or Google Analytics.
 
 **Claude Code.** Run `/plugin marketplace add AtromxIntelligence/adcopilot-x-ads-plugin`,
 then `/plugin install adcopilot-x-ads@adcopilot-x-ads-plugin`, then `/mcp` to sign in
@@ -174,6 +174,8 @@ or write to support@adcopilot.cloud.
 To report a security problem, write to support@adcopilot.cloud rather than opening a public issue.
 
 ## Version
+
+**0.2.4 (2026-12-21)**: text only. The listing, this README, the `setup` command and the `x-connect` skill say who makes the `x` connector: X Ads by AdCopilot is AdCopilot's own, made and run by Atromx Intelligence, not by X Corp. What the connectors do is unchanged.
 
 **0.2.3 (2026-12-18)**: text only. Sign in to `x` first: this README, the `setup` command and the skills put the X connector first, and the `adcopilot` sign-in only if you also use Tag Manager or Analytics. The Google skills say they need that sign-in, and the plan skill checks your X connection (`x_get_context`) first. The listing and the skills say that AdCopilot proposes each change first, in place of the older approval wording, and the Pixel tag is proposed first, then staged. What the connectors do is unchanged.
 
